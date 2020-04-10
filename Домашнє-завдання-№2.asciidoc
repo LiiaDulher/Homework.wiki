@@ -46,18 +46,33 @@
 В програмі використовується Wikipedia API, який повертає файл в форматі json, який містить str. Файл має наступну структуру:
 
 {‘parse’: {‘title’: str,
+
            ‘pageid’: int,
+
            ‘revid’: int,
+
            ‘text’: dict,
+
            ‘langlinks’: list,
+
            ‘categories’: list,
+
            ‘links’: list,
+
            ‘templates’: list,
+
            ‘images’: list,
+
            ‘externallinks’: list,
+
            ‘sections’: list,
+
            ‘parsewarnings’: list,
+
            ‘displaytitle’: str,
+
            ‘iwlinks’: list,
+
            ‘properties’: list
+
            }}
