@@ -1,41 +1,84 @@
 Опис Person ADT:
+
 Data:
+
 •	Стрічка з латинськими літерами та, можливо, цифрами
+
 •	Масив типу Person
+
 •	Елемент типу Person
+
 •	Елемент типу Person
+
 •	Елемент типу Person
+
 •	Tuple з двома цілими числами
+
 •	Символ “m” або “f”
+
+
 Operations:
+
 •	Person(name, children, mother, father, partner, living_years, sex)
+
 •	__str__()
+
 •	__eq__()
+
 •	__ne__()
+
 •	get_mother()
+
 •	get_father()
+
 •	get_children()
+
 •	get_name()
+
 •	get_sex()
+
 •	get_birth_year()
+
 •	get_death_year()
+
+
+
 Опис FamilyTree ADT:
+
 Data:
+
 •	об’єкт типу Person
+
+
 Operations:
+
 •	FamilyTree(root)
+
 •	draw()
+
 •	add_child(person, child)
+
 •	add_mother(person, mother)
+
 •	add_father(person, father)
+
 •	add_partner(person, partner)
+
 •	check_marriage(man, woman)
+
 •	root(person)
+
 •	num_children(person)
+
 •	children(person)
+
 •	mother(person)
+
 •	father(person)
+
 •	partner(person)
+
+
 class Person:
     """
     Class representing a person.
@@ -51,16 +94,19 @@ class Person:
         :param father: Persons with "m" sex
         :param partner: Person with opposite sex
         """
+
     def __str__(self):
         """
         Returns string representation of Person.
         :return: str
         """
+
     def get_name(self):
         """
         Returns name of Person.
         :return: str
         """
+
     def get_sex(self):
         """
         Returns sex of Person.
