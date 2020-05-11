@@ -80,9 +80,11 @@ Operations:
 
 
 class Person:
+
     """
     Class representing a person.
     """
+
     def __init__(self, name, living_years, sex, children=None, mother=None, father=None, partner=None):
         """
         Initialization of person.
@@ -100,19 +102,16 @@ class Person:
         Returns string representation of Person.
         :return: str
         """
-
     def get_name(self):
         """
         Returns name of Person.
         :return: str
         """
-
     def get_sex(self):
         """
         Returns sex of Person.
         :return: str
         """
-
     def get_birth_year(self):
         """
         Returns Person's birth year.
