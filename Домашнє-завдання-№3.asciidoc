@@ -1,0 +1,189 @@
+Опис Person ADT:
+Data:
+•	Стрічка з латинськими літерами та, можливо, цифрами
+•	Масив типу Person
+•	Елемент типу Person
+•	Елемент типу Person
+•	Елемент типу Person
+•	Tuple з двома цілими числами
+•	Символ “m” або “f”
+Operations:
+•	Person(name, children, mother, father, partner, living_years, sex)
+•	__str__()
+•	__eq__()
+•	__ne__()
+•	get_mother()
+•	get_father()
+•	get_children()
+•	get_name()
+•	get_sex()
+•	get_birth_year()
+•	get_death_year()
+Опис FamilyTree ADT:
+Data:
+•	об’єкт типу Person
+Operations:
+•	FamilyTree(root)
+•	draw()
+•	add_child(person, child)
+•	add_mother(person, mother)
+•	add_father(person, father)
+•	add_partner(person, partner)
+•	check_marriage(man, woman)
+•	root(person)
+•	num_children(person)
+•	children(person)
+•	mother(person)
+•	father(person)
+•	partner(person)
+class Person:
+    """
+    Class representing a person.
+    """
+    def __init__(self, name, living_years, sex, children=None, mother=None, father=None, partner=None):
+        """
+        Initialization of person.
+        :param name: string
+        :param living_years: tuple wih 2 integers
+        :param sex: "f" or "m"
+        :param children: list of Persons
+        :param mother: Persons with "f" sex
+        :param father: Persons with "m" sex
+        :param partner: Person with opposite sex
+        """
+    def __str__(self):
+        """
+        Returns string representation of Person.
+        :return: str
+        """
+    def get_name(self):
+        """
+        Returns name of Person.
+        :return: str
+        """
+    def get_sex(self):
+        """
+        Returns sex of Person.
+        :return: str
+        """
+
+    def get_birth_year(self):
+        """
+        Returns Person's birth year.
+        :return: int
+        """
+    def get_death_year(self):
+        """
+        Returns Person's death year.
+        :return: int
+        """
+    def get_mother(self):
+        """
+        Returns Person's mother.
+        :return: Person or None
+        """
+    def get_father(self):
+        """
+        Returns Person's father.
+        :return: Person or None
+        """
+    def get_partner(self):
+        """
+        Returns Person's partner.
+        :return: Person or None
+        """
+    def get_children(self):
+        """
+        Returns list of Person's children.
+        :return: list of Persons or None
+        ""
+
+class FamilyTree:
+    """
+    Class representing family tree.
+    """
+    def __init__(self, root):
+        """
+        Initialization of tree based on main person.
+        :param root: Person
+        """
+    def draw(self):
+        """
+        Drawing a tree.
+        :return: None
+        """
+    def add_child(self, person, child):
+        """
+        Add a child to given person.
+        :param person: Person
+        :param child: Person
+        :return: None
+        """
+    def add_mother(self, person, mother):
+        """
+        Add a mother to given person.
+        :param person: Person
+        :param mother: Person
+        :return: None
+        """
+    def add_father(self, person, father):
+        """
+        Add a father to given person.
+        :param person: Person
+        :param father: Person
+        :return: None
+        """
+
+    def add_partner(self, person):
+        """
+        Add a child to given person.
+        :param person: Person
+        :return: None
+        """
+    def check_marriage(self, man, woman):
+        """
+        Checks if marriage between man and woman is possible.
+        :param man: Person 
+        :param woman: Person
+        :return: bool
+        """
+    def root(self, person):
+        """
+        Checks if given person is a root.
+        :param person: Person
+        :return: bool
+        """
+    def num_children(self, person):
+        """
+        Returns number of person's children.
+        :param person: Person
+        :return: int
+        """
+
+    def children(self, person):
+        """
+        Returns person's children.
+        :param person: Person
+        :return: list of Persons
+        """
+
+    def mother(self, person):
+        """
+        Returns person's mother.
+        :param person: Person
+        :return: Person
+        """
+
+    def father(self, person):
+        """
+        Returns person's father.
+        :param person: Person
+        :return: Person
+        """
+
+    def partner(self, person):
+        """
+        Returns person's partner.
+        :param person: Person
+        :return: Person
+        """
