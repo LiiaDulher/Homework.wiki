@@ -1,103 +1,80 @@
 Опис Person ADT:
-
 Data:
-
 •	Стрічка з латинськими літерами та, можливо, цифрами
-
-•	Масив типу Person
-
-•	Елемент типу Person
-
-•	Елемент типу Person
-
-•	Елемент типу Person
-
 •	Tuple з двома цілими числами
-
 •	Символ “m” або “f”
-
-
 Operations:
-
-•	Person(name, children, mother, father, partner, living_years, sex)
-
+•	Person(name, living_years, sex)
 •	__str__()
-
 •	__eq__()
-
 •	__ne__()
-
-•	get_mother()
-
-•	get_father()
-
-•	get_children()
-
 •	get_name()
-
 •	get_sex()
-
 •	get_birth_year()
-
 •	get_death_year()
-
-
-
-Опис FamilyTree ADT:
-
+•	__repr__()
+•	convert_to_dict
+Опис FamilyGraph ADT:
 Data:
-
-•	об’єкт типу Person
-
-
 Operations:
-
-•	FamilyTree(root)
-
-•	draw()
-
-•	add_child(person, child)
-
-•	add_mother(person, mother)
-
-•	add_father(person, father)
-
-•	add_partner(person, partner)
-
-•	check_marriage(man, woman)
-
-•	root(person)
-
-•	num_children(person)
-
-•	children(person)
-
-•	mother(person)
-
-•	father(person)
-
-•	partner(person)
-
-
+•	FamilyGraph()
+•	_validate_vertex (v)
+•	vertex_count()
+•	vertices ()
+•	edge_count ()
+•	edges ()
+•	get_edge(v, u) 
+•	degree(v) 
+•	incident_edges(v)
+•	insert_vertex(x)
+•	insert_edge(u, v, type) 
+•	adjacent_vertices(v, type)
+Опис Vertex ADT:
+Data:
+•	об’єкт типу Person
+Operations:
+•	Vertex(person)
+•	element()
+•	__hash__()
+•	__str__()
+•	__repr__()
+Опис Edge ADT:
+Data:
+•	Str
+Operations:
+•	Edge(type)
+•	opposite(v)
+•	endpoints()
+•	__hash__()
+•	__str__()
+•	__repr__()
+Опис RelationType ADT:
+Data:
+•	Str
+Operations:
+•	RelationType (type)
+•	__eq__()
+•	__str__()
+•	__repr__()
+•	__invert__()
 class Person:
-
     """
     Class representing a person.
     """
-
-    def __init__(self, name, living_years, sex, children=None, mother=None, father=None, partner=None):
+    def __init__(self, name, living_years, sex):
         """
         Initialization of person.
         :param name: string
         :param living_years: tuple wih 2 integers
         :param sex: "f" or "m"
-        :param children: list of Persons
-        :param mother: Persons with "f" sex
-        :param father: Persons with "m" sex
-        :param partner: Person with opposite sex
         """
 
     def __str__(self):
+        """
+        Returns string representation of Person.
+        :return: str
+        """
+    def __repr__(self):
         """
         Returns string representation of Person.
         :return: str
@@ -108,13 +85,13 @@ class Person:
         :param other: Person
         :return: bool
         """
-    def __ne__(self, other):
+def __ne__(self, other):
         """
         Returns True if self not equals other.
         :param other: Person
         :return: bool
         """
-    def get_name(self):
+def get_name(self):
         """
         Returns name of Person.
         :return: str
@@ -134,110 +111,96 @@ class Person:
         Returns Person's death year.
         :return: int
         """
-    def get_mother(self):
-        """
-        Returns Person's mother.
-        :return: Person or None
-        """
-    def get_father(self):
-        """
-        Returns Person's father.
-        :return: Person or None
-        """
-    def get_partner(self):
-        """
-        Returns Person's partner.
-        :return: Person or None
-        """
-    def get_children(self):
-        """
-        Returns list of Person's children.
-        :return: list of Persons or None
-        ""
-
-class FamilyTree:
-
+  def convert_to_dict(self):
     """
-    Class representing family tree.
-    """
+       Converts Person to dictionary
+      :return: dict
+      """
 
-    def __init__(self, root):
+class FamilyGraph:
+    """Representation of a family graph using an adjacency map."""
+
+    class Vertex:
+        """Lightweight vertex structure for a graph."""
+
+        def __init__(self, person):
+            """Do not call constructor directly. Use Graph's insert_vertex(x)."""
+
+        def element(self):
+            """Return element associated with this vertex."""
+
+        def __hash__(self):  # will allow vertex to be a map/set key
+
+        def __str__(self):
+        def __repr__(self):
+
+    class Edge:
+        """Lightweight edge structure for a graph.""”
+
+        class RelationType:
+            """
+            Class represents different relations between vertices.
+            """
+            def __init__(self, type):
+
+            def __eq__(self, other):
+            def __str__(self):
+            def __repr__(self):
+            def __invert__(self):
+
+        def __init__(self, u, v, type):
+            """Do not call constructor directly. Use Graph's insert_edge(u,v,x)."""
+
+        def endpoints(self):
+            """Return (u,v) tuple for vertices u and v."""
+        def opposite(self, v):
+            """Return the vertex that is opposite v on this edge."""
+        def type(self):
+            """Return element associated with this edge."""
+        def __hash__(self):  # will allow edge to be a map/set key
+        def __str__(self):
+        def __repr__(self):
+    
+
+    # ------------------------- Graph methods -------------------------
+    def __init__(self):
+        """Create an empty directed graph.
+        ""”
+    def _validate_vertex(self, v):
+        """Verify that v is a Vertex of this graph."""
+
+    def vertex_count(self):
+        """Return the number of vertices in the graph."""
+
+    def vertices(self):
+        """Return an iteration of all vertices of the graph."""
+
+    def edge_count(self):
+        """Return the number of edges in the graph."""
+
+    def edges(self):
+        """Return a set of all edges of the graph."""
+
+    def get_edge(self, u, v):
+        """Return the edge from u to v, or None if not adjacent."""
+
+    def degree(self, v):
+        """Return number of outgoing edges incident to vertex v in the graph.
         """
-        Initialization of tree based on main person.
-        :param root: Person
+    def incident_edges(self, v):
+        """Return all outgoing edges incident to vertex v in the graph.
         """
-    def draw(self):
+
+    def insert_vertex(self, x=None):
+        """Insert and return a new Vertex with element x."""
+
+    def insert_edge(self, u, v, type):
+        """Insert and return a new Edge from u to v with auxiliary element x.
+        Raise a ValueError if u and v are not vertices of the graph.
+        Raise a ValueError if u and v are already adjacent.
         """
-        Drawing a tree.
-        :return: None
+    def adjacent_vertices(self, v, type=None):
         """
-    def add_child(self, person, child):
-        """
-        Add a child to given person.
-        :param person: Person
-        :param child: Person
-        :return: None
-        """
-    def add_mother(self, person, mother):
-        """
-        Add a mother to given person.
-        :param person: Person
-        :param mother: Person
-        :return: None
-        """
-    def add_father(self, person, father):
-        """
-        Add a father to given person.
-        :param person: Person
-        :param father: Person
-        :return: None
-        """
-    def add_partner(self, person):
-        """
-        Add a child to given person.
-        :param person: Person
-        :return: None
-        """
-    def check_marriage(self, man, woman):
-        """
-        Checks if marriage between man and woman is possible.
-        :param man: Person 
-        :param woman: Person
-        :return: bool
-        """
-    def root(self, person):
-        """
-        Checks if given person is a root.
-        :param person: Person
-        :return: bool
-        """
-    def num_children(self, person):
-        """
-        Returns number of person's children.
-        :param person: Person
-        :return: int
-        """
-    def children(self, person):
-        """
-        Returns person's children.
-        :param person: Person
-        :return: list of Persons
-        """
-    def mother(self, person):
-        """
-        Returns person's mother.
-        :param person: Person
-        :return: Person
-        """
-    def father(self, person):
-        """
-        Returns person's father.
-        :param person: Person
-        :return: Person
-        """
-    def partner(self, person):
-        """
-        Returns person's partner.
-        :param person: Person
-        :return: Person
+        Returns all adjacent vertices if type if None,
+        otherwise returns vertices, which connected with special type of edge.
         """
