@@ -1,62 +1,124 @@
 Опис Person ADT:
+
 Data:
+
 •	Стрічка з латинськими літерами та, можливо, цифрами
+
 •	Tuple з двома цілими числами
+
 •	Символ “m” або “f”
+
 Operations:
+
 •	Person(name, living_years, sex)
+
 •	__str__()
+
 •	__eq__()
+
 •	__ne__()
+
 •	get_name()
+
 •	get_sex()
+
 •	get_birth_year()
+
 •	get_death_year()
+
 •	__repr__()
+
 •	convert_to_dict
+
 Опис FamilyGraph ADT:
+
 Data:
+
 Operations:
+
 •	FamilyGraph()
+
 •	_validate_vertex (v)
+
 •	vertex_count()
+
 •	vertices ()
+
 •	edge_count ()
+
 •	edges ()
+
 •	get_edge(v, u) 
+
 •	degree(v) 
+
 •	incident_edges(v)
+
 •	insert_vertex(x)
+
 •	insert_edge(u, v, type) 
+
 •	adjacent_vertices(v, type)
+
+
 Опис Vertex ADT:
+
 Data:
+
 •	об’єкт типу Person
+
 Operations:
-•	Vertex(person)
-•	element()
-•	__hash__()
-•	__str__()
-•	__repr__()
+
+•Vertex(person)
+
+•element()
+
+•__hash__()
+
+•__str__()
+
+•__repr__()
+
+
 Опис Edge ADT:
+
 Data:
-•	Str
+
+•Str
 Operations:
-•	Edge(type)
-•	opposite(v)
-•	endpoints()
-•	__hash__()
-•	__str__()
-•	__repr__()
+
+•Edge(type)
+
+•opposite(v)
+
+•endpoints()
+
+•__hash__()
+
+•__str__()
+
+•__repr__()
+
+
 Опис RelationType ADT:
+
 Data:
-•	Str
+
+•Str
+
 Operations:
-•	RelationType (type)
-•	__eq__()
-•	__str__()
-•	__repr__()
-•	__invert__()
+
+•RelationType (type)
+
+•__eq__()
+
+•__str__()
+
+•__repr__()
+
+•__invert__()
+
+
 class Person:
     """
     Class representing a person.
